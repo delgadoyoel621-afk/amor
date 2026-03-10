@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Feliz Cumpleaños Mi Amor</title>
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+font-family: 'Segoe UI', sans-serif;
+background: radial-gradient(circle at top,#ff6a88,#ff99ac);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+}
+
+/* tarjeta principal */
+
+.card{
+background:rgba(255,255,255,0.15);
+backdrop-filter: blur(12px);
+padding:40px;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,0.3);
+max-width:420px;
+}
+
+/* foto */
+
+.photo{
+width:200px;
+border-radius:20px;
+margin-bottom:15px;
+box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* corazon grande */
+
+.bigHeart{
+font-size:60px;
+animation:latido 1s infinite;
+}
+
+@keyframes latido{
+0%{transform:scale(1)}
+50%{transform:scale(1.25)}
+100%{transform:scale(1)}
+}
+
+/* boton */
+
+button{
+margin-top:15px;
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:#ff2e63;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+background:#ff004c;
+}
+
+/* corazones flotando */
+
+.heart{
+position:absolute;
+bottom:-20px;
+font-size:20px;
+animation:subir linear forwards;
+}
+
+@keyframes subir{
+0%{transform:translateY(0);opacity:1}
+100%{transform:translateY(-120vh);opacity:0}
+}
+
+/* rosas cayendo */
+
+.rose{
+position:absolute;
+top:-20px;
+font-size:22px;
+animation:caer linear forwards;
+}
+
+@keyframes caer{
+0%{transform:translateY(0)}
+100%{transform:translateY(110vh)}
+}
+
+/* mensaje secreto */
+
+.secret{
+display:none;
+margin-top:15px;
+font-size:18px;
+animation:fade 2s;
+}
+
+@keyframes fade{
+from{opacity:0}
+to{opacity:1}
+}
+
+/* fuegos artificiales */
+
+.firework{
+position:absolute;
+width:6px;
+height:6px;
+background:white;
+border-radius:50%;
+animation:explode 1s forwards;
+}
+
+@keyframes explode{
+0%{
+transform:scale(1);
+opacity:1;
+}
+100%{
+transform:scale(20);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<img class="photo" src="foto/foto.png" alt="foto">
+
+<h1> Feliz Cumpleaños Mi Amor </h1>
+
+<div class="bigHeart">❤️</div>
+
+<button onclick="mostrarMensaje()">Toca aquí</button>
+
+<div class="secret" id="mensaje">
+Eres lo mejor que me ha pasado 💖
+</div>
+
+</div>
+
+<audio autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* corazones flotando */
+
+function crearCorazon(){
+const heart=document.createElement("div")
+heart.className="heart"
+heart.innerHTML="❤️"
+heart.style.left=Math.random()*100+"vw"
+heart.style.fontSize=(15+Math.random()*30)+"px"
+heart.style.animationDuration=(4+Math.random()*4)+"s"
+document.body.appendChild(heart)
+
+setTimeout(()=>{heart.remove()},6000)
+}
+
+setInterval(crearCorazon,300)
+
+/* rosas cayendo */
+
+function crearRosa(){
+const rose=document.createElement("div")
+rose.className="rose"
+rose.innerHTML="🌹"
+rose.style.left=Math.random()*100+"vw"
+rose.style.fontSize=(20+Math.random()*25)+"px"
+rose.style.animationDuration=(5+Math.random()*5)+"s"
+document.body.appendChild(rose)
+
+setTimeout(()=>{rose.remove()},8000)
+}
+
+setInterval(crearRosa,1200)
+
+/* mensaje secreto */
+
+function mostrarMensaje(){
+document.getElementById("mensaje").style.display="block"
+}
+
+/* fuegos artificiales al hacer click */
+
+document.addEventListener("click",function(e){
+
+for(let i=0;i<12;i++){
+
+const fire=document.createElement("div")
+fire.className="firework"
+
+fire.style.left=e.clientX+"px"
+fire.style.top=e.clientY+"px"
+
+document.body.appendChild(fire)
+
+setTimeout(()=>{fire.remove()},1000)
+
+}
+
+})
+
+/* corazones que siguen el mouse */
+
+document.addEventListener("mousemove",function(e){
+
+const heart=document.createElement("div")
+heart.innerHTML="💖"
+heart.style.position="absolute"
+heart.style.left=e.clientX+"px"
+heart.style.top=e.clientY+"px"
+heart.style.pointerEvents="none"
+heart.style.fontSize="16px"
+heart.style.opacity="0.8"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>{heart.remove()},600)
+
+})
+
+</script>
+
+</body>
+</html>
